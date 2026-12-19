@@ -20,13 +20,15 @@ const options = {
   fullscreenControl: true,
 };
 
+type PropertyMarker = { id: number; lat?: number; lng?: number };
+
 export default function SearchPage() {
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string
   });
 
-  const [properties, setProperties] = useState([]);
+  const [properties, setProperties] = useState<PropertyMarker[]>([]);
   const [filter, setFilter] = useState('');
 
   useEffect(() => {
@@ -58,10 +60,10 @@ export default function SearchPage() {
             <MarkerClusterer>
                 {(clusterer) =>
                   <div>
-                    {properties.map((prop: any) => (
+                    {properties.filter((prop) => typeof prop.lat === "number" && typeof prop.lng === "number").map((prop) => (
                         <Marker
                         key={prop.id}
-                        position={{ lat: prop.lat, lng: prop.lng }}
+                        position={{ lat: prop.lat as number, lng: prop.lng as number }}
                         clusterer={clusterer}
                         />
                     ))}
