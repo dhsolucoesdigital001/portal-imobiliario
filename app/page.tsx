@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-neutral-50 text-neutral-900 font-sans">
       <header className="bg-white border-b border-neutral-200 sticky top-0 z-50">
         <nav className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <a href="/" className="text-2xl font-extrabold text-blue-700 tracking-tight">
+          <Link href="/" className="text-2xl font-extrabold text-blue-700 tracking-tight">
             NextProperty
-          </a>
+          </Link>
           <div className="flex items-center gap-6">
             <a href="/search" className="text-neutral-600 hover:text-blue-700 transition">Buscar</a>
             <a href="/list" className="bg-blue-700 text-white px-5 py-2.5 rounded-lg hover:bg-blue-800 transition font-medium shadow-sm">

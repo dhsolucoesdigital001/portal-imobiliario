@@ -3,7 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 
 
 const CACHE_TTL = 300000; // Aumentado para 5 minutos para reduzir carga no banco
-const propertyCache = new Map<string, { data: any, timestamp: number }>();
+const propertyCache = new Map<string, { data: unknown, timestamp: number }>();
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -27,7 +27,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const where: any = { tenantId };
+    const where: { tenantId: string; city?: string; state?: string } = { tenantId };
     if (city) where.city = city;
     if (uf) where.state = uf;
 

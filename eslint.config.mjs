@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Operational/infra scripts outside the Next.js app (CommonJS by design):
+    "infra/**",
+    "install.js",
+    "install-postgis.js",
+    "apply-geo-migrations.js",
+    "list-containers.js",
+    "test_*.js",
+    "integration-tests.ts",
   ]),
 ]);
 
